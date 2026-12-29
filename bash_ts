@@ -3,30 +3,38 @@ Type Powershell and press Enter
 Copy and execute the following commands:
  
  
-
+1.
 ipconfig /all	
 Displays the full network configuration, including local IP addresses, default gateway, DNS servers, DHCP settings and network adapters
 
+2.
 tracert -d 8.8.8.8	
 Traces the network path to Google's public DNS server without performing DNS lookups, helping identify routing or connectivity issues
 
+3.
 netsh winhttp show proxy	
 Checks whether a proxy is configured for Windows HTTP (WinHTTP) services
 
+4.
 curl.exe https://ipinfo.io/json
 identifies the public IP address, ISP and ASN used by the curl application to access the internet
 
+5.
 curl.exe --noproxy "*" https://ipinfo.io/json
 Performs the same public IP lookup without using any proxy configured for curl, helping identify potential proxy-based traffic redirection
 
+6.
 Get-NetAdapter -IncludeHidden | Format-Table Name, InterfaceDescription, Status	
 Displays all network adapters, including hidden and virtual interfaces, helping identify VPN adapters and third-party network security software
 
+7.
 route print	
 Displays the IPv4 and IPv6 routing tables, helping identify alternative gateways, VPN tunnels and potential traffic redirection
 
+8.
 powershell -NoProfile - Command "Get-VpnConnection"
 Displays native Windows VPN profiles configured for the current user, including their connection status, server address and tunnel type
 
+10.
 powershell -NoProfile -Command "Find-NetRoute -RemoteIPAddress 8.8.8.8"
 Identifies the preferred network interface, source IP address and next-hop gateway selected by Windows for a specific destination, helping determine whether traffic is routed through the local network or a VPN tunnel
